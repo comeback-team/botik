@@ -114,7 +114,7 @@ def build_site_request(brief: str, *, schema_mode: SchemaMode = "inline") -> Sit
     
     return SiteRequest(
         system=system,
-        user=_user_prompt(text),
+        user=_user_prompt(masked_brief),
         response_format=response_format,
         output_model=SiteStructure,
         registry=registry, 
@@ -185,8 +185,6 @@ def build_modify_request(
         "Верни полную обновлённую структуру в формате JSON."
     )
     
-    user = _modify_user_prompt(current_structure, text)
-
     registry = BriefRegistry()
     
     masked_instruction = registry.mask(text)
@@ -203,7 +201,7 @@ def build_modify_request(
     
     return SiteRequest(
         system=system,
-        user=_user_prompt(masked_brief), 
+        user=user,
         response_format=response_format,
         output_model=SiteStructure,
         registry=registry,   
